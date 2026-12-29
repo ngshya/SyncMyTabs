@@ -633,6 +633,15 @@
   searchEl.addEventListener("focus", () => document.body.classList.add("searching"));
   searchEl.addEventListener("blur", () => document.body.classList.remove("searching"));
 
+  // `stuck`: the list has scrolled up to the sticky search bar, which then
+  // needs its frosted background (newtab.html) — and only then.
+  const updateStuck = () => {
+    const top = parseFloat(getComputedStyle(searchBarEl).top) || 0;
+    searchBarEl.classList.toggle("stuck", window.scrollY > 0 && searchBarEl.getBoundingClientRect().top <= top + 1);
+  };
+  window.addEventListener("scroll", updateStuck, { passive: true });
+  window.addEventListener("resize", updateStuck);
+
   // Keyboard focus scrolling a row into view must clear the sticky
   // search bar (newtab.html's scroll-padding-top), so it needs the bar's
   // real height.

@@ -64,6 +64,9 @@ most), all 1280×800 from [`store-assets/`](store-assets/):
 ## What's new (for the release / an announcement)
 
 ```
+4.19.2
+• New tab page: no more faint band around the search box.
+
 4.19.1
 • Fixed: SyncMyTabs no longer breaks up the browser's split view — a new tab page opened in one side stays there (also when another extension opens it), and tabs shown side by side are never closed, moved or archived automatically.
 
