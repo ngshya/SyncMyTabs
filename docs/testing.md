@@ -154,13 +154,15 @@ synced tree), `bookmarksBarId()`, and collects page errors in `b.errors`.
 Files: `newtab` (strip order, folding, numbers, columns, archived tabs,
 close, settings, switching), `bookmarks` (the optional bar), `search`
 (web search), `features` (search-box focus, clock, Matrix rain, options
-card), `ui` (popup/options prefs, background messages, black theme).
+card), `ui` (popup/options prefs, background messages, black theme),
+`split` (the browser's split view).
 Add to the matching file, or a new `*.browser.js`, rather than writing a
 throwaway script.
 
 Notes: Playwright isn't a dependency of the repo — the helper finds it
 via `NODE_PATH`/a global install (in the cloud environment it's in
 `/opt/node-tools/node_modules`) and skips every browser test without it.
+On CI (`CI` set) a missing Playwright is a failure, not a skip.
 A tab the extension itself creates with `chrome.tabs.create` can slip
 past request interception for its first load — open test sites with
 `openSite`. The search-box focus redirect (`focusSearch`) is off by
@@ -168,6 +170,10 @@ default in tests (it replaces the page with a new tab right after opening);
 `features.browser.js` turns it on to test it. Headless Chromium has no
 address bar, so "the cursor left the address bar" can only be verified by
 hand.
+
+**On every pull request** `.github/workflows/test.yml` runs both suites, as
+the checks "Node tests" and "Browser tests" (names the `main` ruleset can
+require).
 
 `npm run screenshots -- <dir>` takes screenshots of the new tab page
 (light/dark/black, search, narrow), the popup and the options card with

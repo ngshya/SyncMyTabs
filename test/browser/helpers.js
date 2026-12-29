@@ -20,7 +20,8 @@
 //
 // Playwright isn't a dependency of this repo (there's no build step and
 // no runtime dependency at all): it's found via NODE_PATH or a global
-// install. Without it, every browser test is skipped with a hint.
+// install. Without it, every browser test is skipped with a hint — except
+// on CI, where a skipped suite would look like a passing one: it fails.
 // ============================================================
 
 const fs = require("node:fs");
@@ -38,6 +39,7 @@ function loadPlaywright() {
   return null;
 }
 const playwright = loadPlaywright();
+if (!playwright && process.env.CI) throw new Error("Playwright not found: the browser tests can't run");
 const SKIP = playwright
   ? false
   : "Playwright not found — install it (npm i -g playwright) or set NODE_PATH to where it is";
