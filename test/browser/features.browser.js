@@ -70,17 +70,17 @@ describe("new tab page extras", { skip: SKIP }, () => {
     await b.setSettings({ singleNewTab: false, focusSearch: false });
   });
 
-  test("options card: three groups, ten settings, defaults as documented", async () => {
+  test("options card: every setting in its group, defaults as documented", async () => {
     const opt = await b.openPage("options.html");
     await sleep(500);
-    const mark = (input) => (input.type === "number" ? `=${input.value}:` : input.checked ? "x" : "-");
+    const mark = (input) => (input.type !== "checkbox" ? `=${input.value}:` : input.checked ? "x" : "-");
     const card = await opt.locator(".card").last().evaluate((c, markSrc) => {
       const mark = eval(markSrc);
-      return Array.from(c.querySelectorAll(".section-title, label")).map((n) => (n.querySelector("input") ? mark(n.querySelector("input")) : "#") + n.textContent.trim().split(" ")[0]);
+      return Array.from(c.querySelectorAll(".section-title, label")).map((n) => (n.querySelector("input, select, textarea") ? mark(n.querySelector("input, select, textarea")) : "#") + n.textContent.trim().split(" ")[0]);
     }, mark.toString());
     // (focusSearch and singleNewTab are off here only because the test
     // helper turns them off; both default to on.)
-    assert.deepEqual(card, ["#Show", "xTabs", "xTabs", "xTabs", "=7:Auto-archived", "-Bookmarks", "#Look", "xSeconds", "x24-hour", "-Matrix", "#Behavior", "-Put", "-Keep"]);
+    assert.deepEqual(card, ["#Show", "xTabs", "xTabs", "xTabs", "=7:Auto-archived", "-Bookmarks", "#Look", "xSeconds", "x24-hour", "#Behavior", "-Put", "-Keep", "#Matrix", "-Matrix", "=red:ModeRed", "=green:ColourGreenAmberIceVioletCrimsonMono", "=1:Speed", "=0.8:Density", "-3D:", "xHeavier", "xBends", "xBullet", "xRare", "xMessages", "xInclude", "=:Your"]);
     await opt.close();
   });
 
@@ -123,6 +123,78 @@ describe("new tab page extras", { skip: SKIP }, () => {
     await b.setSettings({ matrixRain: false });
     await sleep(500);
     assert.equal((await rain()).hidden, true);
+    await p.close();
+  });
+
+  test("Matrix rain effects: click, hold, commands, colours, 3D, Konami — always in the background", async () => {
+    await b.setStorage({ themePreference: "black" });
+    await b.setSettings({ matrixRain: true, matrixGlitches: false });
+    const p = await b.openNewtab();
+    await p.waitForSelector("#matrix:not([hidden])", { state: "attached" });
+    await sleep(800);
+    const colour = () =>
+      p.evaluate(() => {
+        const c = document.getElementById("matrix");
+        const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+        const sum = [0, 0, 0];
+        for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) sum[k] += (d[i + k] * d[i + 3]) / 255;
+        return { r: sum[0], g: sum[1], b: sum[2] };
+      });
+    const bullet = () => p.evaluate(() => document.documentElement.hasAttribute("data-bullet-time"));
+    let c = await colour();
+    assert.ok(c.g > 2 * c.r, "green rain");
+
+    // An empty spot: hold = bullet time; the search box keeps the cursor.
+    await p.mouse.move(1000, 700);
+    await p.mouse.down();
+    await sleep(1500);
+    assert.equal(await bullet(), true);
+    await p.mouse.up();
+    assert.equal(await bullet(), false);
+    assert.equal(await p.evaluate(() => document.activeElement.id), "search");
+    // Holding something clickable isn't the rain's business.
+    await p.hover(".group-header, .search-box");
+    await p.mouse.down();
+    await sleep(400);
+    assert.equal(await bullet(), false);
+    await p.mouse.up();
+
+    const command = async (text) => {
+      await p.fill("#search", text);
+      assert.equal(await p.locator("#matrixHint").isVisible(), true, text);
+      assert.equal(await p.locator("#webActions").isVisible(), false, text);
+      await p.keyboard.press("Enter");
+      assert.equal(await p.inputValue("#search"), "", text);
+    };
+    for (const t of ["/quote", "/smith", "/dejavu", "/say Hello there"]) await command(t);
+    await sleep(500);
+    await command("/theme crimson");
+    await sleep(500);
+    c = await colour();
+    assert.ok(c.r > 2 * c.g, "crimson rain, applied live");
+    await command("/3d on");
+    await sleep(500);
+    c = await colour();
+    assert.ok(c.r > 0, "3D draws too");
+    const saved = await b.bg(async () => (await chrome.storage.local.get("newtabSections")).newtabSections);
+    assert.deepEqual([saved.matrixColour, saved.matrix3d], ["crimson", true]);
+    // Not a command: an ordinary search.
+    await p.fill("#search", "/nothing");
+    assert.equal(await p.locator("#matrixHint").isVisible(), false);
+    assert.equal(await p.locator("#webActions").isVisible(), true);
+    await p.fill("#search", "");
+
+    for (const key of ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"]) await p.keyboard.press(key);
+    await sleep(500);
+    c = await colour();
+    assert.ok(c.g > 0.5 * c.r, "gold after the Konami code");
+    const style = await p.evaluate(() => {
+      const s = getComputedStyle(document.getElementById("matrix"));
+      return [s.zIndex, s.opacity, s.pointerEvents];
+    });
+    assert.deepEqual(style, ["-1", "0.2", "none"]);
+    assert.match(await p.textContent("#time"), /\d:\d\d/, "the page's own clock is untouched");
+    await b.setSettings({ matrixRain: false, matrix3d: false, matrixColour: "green" });
     await p.close();
   });
 

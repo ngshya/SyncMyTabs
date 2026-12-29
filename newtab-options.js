@@ -3,8 +3,8 @@
 //
 // The custom new tab page's own card on the options page: one checkbox
 // per new tab page setting (which tab sections show, the bookmarks bar,
-// the clock's seconds, search-box focus, matrix rain) — or a number field
-// for a numeric one (how many days of archived tabs). The settings
+// the clock's seconds, search-box focus, matrix rain) — or a number field,
+// slider, drop-down or text area where that fits. The settings
 // themselves — key, defaults, labels — live in newtab-settings.js, which
 // options.html loads just before this; this file only draws the card.
 //
@@ -39,14 +39,30 @@
 
   const inputs = {};
   let group = null;
-  for (const [key, value, label, groupName] of NewtabSettings.OPTIONS) {
+  for (const [key, value, label, groupName, control] of NewtabSettings.OPTIONS) {
     if (groupName !== group) {
       group = groupName;
       body.append(el("div", "section-title", groupName));
     }
     const row = el("label", "checkbox-row");
-    const input = el("input");
-    if (typeof value === "number") {
+    let input = el("input");
+    if (control && control.choices) {
+      input = el("select");
+      for (const [v, text] of control.choices) input.append(new Option(text, v));
+      input.value = value;
+      row.append(document.createTextNode(label), input);
+    } else if (control) {
+      input.type = "range";
+      Object.assign(input, { min: control.min, max: control.max, step: control.step });
+      input.value = String(value);
+      row.append(document.createTextNode(label), input);
+    } else if (typeof value === "string") {
+      input = el("textarea");
+      input.rows = 3;
+      input.style.cssText =
+        "flex: 1; font: inherit; padding: 6px 8px; color: var(--fg); background: var(--input-bg); border: 1px solid var(--border); border-radius: 6px;";
+      row.append(document.createTextNode(label), input);
+    } else if (typeof value === "number") {
       // A number setting: its label first, then the field (the options
       // page's own number-input styles), indented under the checkbox above
       // it, which it refines.
@@ -70,7 +86,9 @@
   // whole number ≥ 1 (its default when it's not a number at all).
   function readInput(key) {
     const input = inputs[key];
-    if (input.type !== "number") return input.checked;
+    if (input.type === "checkbox") return input.checked;
+    if (input.type === "range") return Number(input.value);
+    if (input.type !== "number") return input.value;
     let n = Math.floor(Number(input.value));
     if (!(n >= 1)) n = input.value.trim() === "" || Number.isNaN(n) ? NewtabSettings.DEFAULTS[key] : 1;
     input.value = String(n);
@@ -88,8 +106,8 @@
 
   NewtabSettings.load().then((settings) => {
     for (const key of Object.keys(inputs)) {
-      if (inputs[key].type === "number") inputs[key].value = String(settings[key]);
-      else inputs[key].checked = !!settings[key];
+      if (inputs[key].type === "checkbox") inputs[key].checked = !!settings[key];
+      else inputs[key].value = String(settings[key]);
     }
   });
 

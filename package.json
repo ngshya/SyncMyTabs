@@ -4,7 +4,7 @@
   "description": "Dev-only package.json for SyncMyTabs — the extension itself has no build step and no runtime dependencies. Scripts: test, check, build, test:browser, screenshots (see CLAUDE.md).",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "for f in *.js; do node --check \"$f\" || exit 1; done",
+    "check": "for f in *.js matrix/*.mjs; do node --check \"$f\" || exit 1; done",
     "test:browser": "node --test --test-concurrency=1 test/browser/*.browser.js",
     "build": "node scripts/build.js",
     "screenshots": "node scripts/screenshots.js"

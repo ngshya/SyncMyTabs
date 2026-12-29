@@ -17,6 +17,18 @@ test("defaults: tab sections (archived: 7 days), seconds and search focus on; bo
     focusSearch: true,
     singleNewTab: true,
     matrixRain: false,
+    matrixPill: "red",
+    matrixColour: "green",
+    matrixSpeed: 1,
+    matrixDensity: 0.8,
+    matrix3d: false,
+    matrixAmbient: true,
+    matrixPointer: true,
+    matrixBulletTime: true,
+    matrixGlitches: true,
+    matrixMessages: true,
+    matrixQuotes: true,
+    matrixPhrases: "",
   });
 });
 
@@ -30,8 +42,11 @@ test("saved values win over defaults; missing or junk values fall back to them",
 test("every option has a label and a group, and keys are unique", () => {
   const keys = NewtabSettings.OPTIONS.map(([key]) => key);
   assert.equal(new Set(keys).size, keys.length);
-  for (const [key, value, label, group] of NewtabSettings.OPTIONS) {
-    assert.ok(typeof value === "boolean" || (Number.isInteger(value) && value >= 1), key);
+  for (const [key, value, label, group, control] of NewtabSettings.OPTIONS) {
+    if (control && control.choices) assert.ok(control.choices.some(([v]) => v === value), key);
+    else if (control) assert.ok(value >= control.min && value <= control.max, key);
+    else if (typeof value === "string") assert.equal(value, "", key);
+    else assert.ok(typeof value === "boolean" || (Number.isInteger(value) && value >= 1), key);
     assert.ok(label && group, key);
   }
 });
