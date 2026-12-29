@@ -112,9 +112,12 @@
       top: var(--bm-h, 0px); /* right below the bookmarks bar, when shown */
       z-index: 2;
       padding: 10px 0;
-      /* Frosted rather than solid: the list scrolling underneath stays
-         legible, and the optional background rain isn't cut off by a hard
-         band. */
+    }
+    /* Only while the list is scrolling underneath (`stuck`, newtab.js): at
+       rest it would show as a halo wider than the search box, most of all
+       over the background rain. Frosted rather than solid, for the same
+       reason. */
+    #searchBar.stuck {
       background: color-mix(in srgb, var(--bg) 82%, transparent);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);

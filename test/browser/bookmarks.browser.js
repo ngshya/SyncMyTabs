@@ -94,6 +94,22 @@ describe("bookmarks bar", { skip: SKIP }, () => {
     assert.equal(await p.evaluate(() => document.activeElement.id), "search", "Esc on an idle bar goes back to search");
   });
 
+  test("the search bar has a background only while the list is under it", async () => {
+    const p = await b.openNewtab();
+    const bg = () => p.evaluate(() => getComputedStyle(document.getElementById("searchBar")).backgroundColor);
+    assert.equal(await bg(), "rgba(0, 0, 0, 0)");
+    await p.evaluate(() => {
+      document.querySelector("main").style.minHeight = "3000px";
+      window.scrollTo(0, 800);
+    });
+    await sleep(200);
+    assert.notEqual(await bg(), "rgba(0, 0, 0, 0)");
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await sleep(200);
+    assert.equal(await bg(), "rgba(0, 0, 0, 0)");
+    await p.close();
+  });
+
   test("sticky above the search bar when scrolled", async () => {
     await b.bg(async () => {
       for (let i = 0; i < 40; i++) await chrome.tabs.create({ url: `https://filler.example/${i}`, active: false });

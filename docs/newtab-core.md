@@ -167,8 +167,9 @@ group, and the tabs auto-archived over the last few days.
   `prefers-reduced-motion`. Differences from the original (header of
   `matrix/engine.mjs`): transparent canvas, and no clock made of rain —
   the page keeps its own. Commands start with "/" (`matrix/commands.mjs`)
-  so they can't clash with tab search. The search and bookmarks bars are
-  frosted rather than solid, so the rain isn't cut by hard bands.
+  so they can't clash with tab search. The bookmarks bar is
+  frosted rather than solid, and so is the search bar, only while the list
+  scrolls under it: no hard bands across the rain.
 - **Optional bookmarks bar** (`newtabSections.bookmarksBar`, off by
   default): a copy of the browser's own bar along the top — centred, and
   at 45% opacity until hovered/focused or a menu is open — in
