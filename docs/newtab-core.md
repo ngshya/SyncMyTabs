@@ -139,6 +139,11 @@ group, and the tabs auto-archived over the last few days.
   focus. Costs: the address bar shows that address, the tab blinks once.
   Hence a setting. Headless tests can check the mechanics but not the
   address bar itself (no address bar there) — confirm by hand.
+- **Hands off its own tab unless opened in the plain way.** The focus swap
+  and the one-per-window cleanup run only if the page is in front and not
+  in a split view: a page opened in the background belongs to whichever
+  extension opened it (see `plain` in `newtab.js`; tested in
+  `test/browser/split.browser.js`).
 - **One new tab page per window** (`singleNewTab`, on by default): once
   a page has settled (after its search-focus re-open, so it never closes
   its own replacement) it asks `NEWTAB_SINGLE`; `closeOtherNewTabPages`

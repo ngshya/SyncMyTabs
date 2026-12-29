@@ -20,7 +20,7 @@
 //
 // CONTRACT: reuses exactly syncEngine.isSyncEnabled() (the master
 // pause switch), syncEngine.realUrlOfTab()/.isHttpUrl() (non-web tabs
-// sort last, see reorderWindow) and archiveEngine.getActivityMap()
+// sort last, see reorderWindow), syncEngine.isInSplitView() and archiveEngine.getActivityMap()
 // (per-tab last-active timestamps, `{ [tabId]: timestamp }`) — a
 // session editing only this file's own layout logic does not need to
 // read sync-core.js or archive-core.js in full, only those signatures.
@@ -136,6 +136,9 @@ function createOrderEngine(env, syncEngine, archiveEngine) {
   // extension's control).
   async function reorderWindow(windowId, activityMap) {
     const tabs = await env.tabs.query({ windowId });
+    // Moving tabs one at a time would pull a split view's two sides apart:
+    // leave the whole window as it is while it has one.
+    if (tabs.some((t) => syncEngine.isInSplitView(t))) return;
     const pinnedCount = tabs.filter((t) => t.pinned).length;
 
     let groups = [];

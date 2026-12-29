@@ -24,9 +24,10 @@
 //
 // CONTRACT with sync-core.js: this module reuses exactly
 // syncEngine.getActiveProfile() / .getOrCreateProfileFolder() /
-// .mergeFolderInto() / .isSyncEnabled() and nothing else — a session
+// .mergeFolderInto() / .isSyncEnabled() / .isInSplitView() and nothing
+// else — a session
 // editing only this file's own bookmark-tree/reconcile/leashing logic
-// does not need to read sync-core.js in full, only those four
+// does not need to read sync-core.js in full, only those five
 // signatures.
 //
 // See docs/groups-core.md for the full invariants (bookmark tree shape,
@@ -589,9 +590,11 @@ function createGroupsEngine(env, syncEngine) {
         missingRules.push(rule);
       } else if (matchingTabs.length > 1) {
         // More than one open tab covers the same rule: keep the
-        // leftmost, close the rest.
+        // leftmost, close the rest — except a tab in a split view.
         matchingTabs.sort((a, b) => a.index - b.index);
-        idsToClose.push(...matchingTabs.slice(1).map((t) => t.id));
+        idsToClose.push(
+          ...matchingTabs.slice(1).filter((t) => !syncEngine.isInSplitView(t)).map((t) => t.id)
+        );
       }
     }
 
@@ -611,7 +614,7 @@ function createGroupsEngine(env, syncEngine) {
       // unambiguous duplicate of a tab already deliberately opened, never
       // on "no rule matches this at all".
       for (const tab of openTabs) {
-        if (idsToClose.includes(tab.id)) continue;
+        if (idsToClose.includes(tab.id) || syncEngine.isInSplitView(tab)) continue;
         const isDeclared = rules.some((r) => tabSatisfiesRule(tab.url, r));
         if (!isDeclared) idsToUngroup.push(tab.id);
       }

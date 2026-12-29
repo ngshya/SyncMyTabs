@@ -122,6 +122,20 @@ function isInTabGroup(t) {
   return typeof t.groupId === "number" && t.groupId !== -1;
 }
 
+// True iff `t` is one side of the browser's native split view (two tabs
+// side by side). Feature-detected via `splitViewId` (-1 = not split) like
+// `groupId` above; absent on older browsers → always false. Putting two
+// tabs side by side is a deliberate choice, and closing, moving or
+// ungrouping either one dissolves the split — so nothing this extension
+// does ON ITS OWN may do that to such a tab: not the duplicate cleanup (the
+// same page on both sides is a normal use), auto-archive (the visible but
+// unfocused side never counts as "looked at"), group reconcile, tab order,
+// or the new tab page's own housekeeping. A close synced from another
+// device still applies: the user did ask for that one.
+function isInSplitView(t) {
+  return typeof t.splitViewId === "number" && t.splitViewId !== -1;
+}
+
 function buildDeviceStatusUrl({ state, t, h }) {
   return `${STATUS_URL_BASE}?s=${state}&t=${t}&h=${h}`;
 }
@@ -820,6 +834,7 @@ function createSyncEngine(env) {
       const real = realUrlOfTab(t);
       if (!isHttpUrl(real)) continue;
       if (t.pinned || isInTabGroup(t)) continue; // outside sync tracking entirely
+      if (isInSplitView(t)) continue; // see its own comment
       if (!byUrl.has(real)) byUrl.set(real, []);
       byUrl.get(real).push(t);
     }
@@ -1037,6 +1052,7 @@ function createSyncEngine(env) {
     getActiveProfile,
     realUrlOfTab,
     isHttpUrl,
+    isInSplitView,
     lazyUrlFor,
     snapshotOwnTabs,
     isSyncEnabled,
@@ -1077,6 +1093,7 @@ if (typeof module !== "undefined" && module.exports) {
     OTHER_BOOKMARKS_PARENT_ID,
     FIREFOX_UNFILED_ID,
     isHttpUrl,
+    isInSplitView,
     buildDeviceStatusUrl,
     parseDeviceStatusUrl,
     isRelevantBookmarkChange,
