@@ -52,6 +52,7 @@ const FILES = [
   "newtab-search.js",
   "newtab-settings.js",
   "newtab-matrix.js",
+  "matrix",
   "icons",
 ];
 

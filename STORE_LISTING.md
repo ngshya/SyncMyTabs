@@ -64,6 +64,9 @@ most), all 1280×800 from [`store-assets/`](store-assets/):
 ## What's new (for the release / an announcement)
 
 ```
+4.19.0
+• New tab page: the optional Matrix rain is now interactive — it bends around the mouse, a click sends a shockwave, holding the button stops time. Six colours, a 3D view, hidden messages, and more in the settings. Always behind your tabs, never over them.
+
 4.18.0
 • New tab page: only one per window — opening a new one closes the older ones in that window, so blank new tabs don't pile up (a setting, on by default).
 

@@ -114,7 +114,8 @@ group, and the tabs auto-archived over the last few days.
   `merge`). Loaded by `newtab.html` and `options.html`; every other file
   reads settings through it, none keeps its own copy. A new setting is one
   line in its `OPTIONS` plus the code that uses it (a boolean default is a
-  checkbox on the options card, a number one a number field).
+  checkbox on the options card, a number one a number field, a string one
+  a text area; a fifth element makes it a drop-down or a slider).
 - **Web search from the same box** (`newtab-search.js` + the "web search"
   section of `newtab.js`). Enter still opens the selected tab; with no tab
   matching — or with Shift+Enter — the web row runs: an address is opened
@@ -146,13 +147,23 @@ group, and the tabs auto-archived over the last few days.
 - **Clock** (`newtab-clock.js`) — bold; 24-hour (`clock24h`, `hourCycle:
   "h23"`) and seconds (`clockSeconds`) by default; with `clock24h` off,
   the browser language's own format.
-- **Optional Matrix rain** (`matrixRain`, off by default,
-  `newtab-matrix.js`): a canvas behind everything (z-index -1, 16%
-  opacity), drawn only while the page background is actually dark (read
-  from the computed colour, so it follows theme.css without knowing its
-  rules), never with `prefers-reduced-motion`, ~20 fps and nothing while
-  hidden. The search and bookmarks bars are frosted (semi-opaque + blur)
-  rather than solid, so the rain isn't cut by hard bands.
+- **Optional Matrix rain** (`matrixRain`, off by default). Two parts:
+  `newtab-matrix.js` is the wiring (when to run, mouse, keys, commands);
+  `matrix/` holds the engine and every effect — ES modules ported from
+  [MatrixRainNewTab](https://github.com/ngshya/MatrixRainNewTab) (MIT),
+  `import()`ed only once the rain is turned on. Effects: bends around the
+  pointer, click = shockwave, hold = bullet time (bullets cut the picture
+  into shards), 3D flight, six colours, hidden messages/film quotes/own
+  phrases, agent and black-cat glitches, night/day density, blue pill
+  (calm), Konami code. **Always background only:** canvas at z-index -1,
+  20% opacity, no pointer events (presses are read from the page, on empty
+  spots only — `BUSY`). It runs only while the page background is actually
+  dark (read from the computed colour), never with
+  `prefers-reduced-motion`. Differences from the original (header of
+  `matrix/engine.mjs`): transparent canvas, and no clock made of rain —
+  the page keeps its own. Commands start with "/" (`matrix/commands.mjs`)
+  so they can't clash with tab search. The search and bookmarks bars are
+  frosted rather than solid, so the rain isn't cut by hard bands.
 - **Optional bookmarks bar** (`newtabSections.bookmarksBar`, off by
   default): a copy of the browser's own bar along the top — centred, and
   at 45% opacity until hovered/focused or a menu is open — in

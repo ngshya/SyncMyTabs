@@ -65,7 +65,7 @@ Every new tab opens on a minimal page: the time and date, a search box, and ever
 - **Search the web from the same box**: Shift+Enter (or Enter when no tab matches) uses your browser's default search engine; an address opens directly. For another service, start with its letter and a space — `g` Google, `m` Maps, `y` YouTube, `c` Claude, `p` Perplexity, `w` Wikipedia, `d` DuckDuckGo — or press Tab to cycle through them. Nothing is sent anywhere before you press Enter.
 - **One new tab page per window** (on by default): opening a new one closes the older ones in that window, so they don't pile up.
 - **The cursor starts in the search box**, not the address bar (on by default; the address bar then shows the page's own address).
-- **Optional**: a copy of your bookmarks bar at the top (so the browser's own can stay hidden), Matrix rain behind the dark themes. Clock in 24-hour format with seconds (both adjustable). Light, dark, black or system theme.
+- **Optional**: a copy of your bookmarks bar at the top (so the browser's own can stay hidden), Matrix rain behind the dark themes — it bends around the mouse, a click on an empty spot sends a shockwave, holding the button stops time; six colours, 3D, hidden messages, and commands typed after a `/` in the search box (type `/` to list them). Clock in 24-hour format with seconds (both adjustable). Light, dark, black or system theme.
 - Favicons are only the browser's own icons for your tabs — never fetched from a third-party service.
 
 Choose what's shown in the settings page's **New tab page** card. The page itself can't be switched off from SyncMyTabs (see Known limitations).

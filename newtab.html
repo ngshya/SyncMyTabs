@@ -287,8 +287,12 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.16;
+      opacity: 0.2;
     }
+    /* A "/" command for the rain is being typed: its hint takes the place
+       of the web-search row and the "no matching tabs" note. */
+    #matrixHint { max-width: 600px; margin: 2px auto 0; padding: 6px 10px; color: var(--muted); font-size: 13px; }
+    body.matrix-command #webActions, body.matrix-command #empty { display: none; }
 
     /* The optional copy of the browser's bookmarks bar
        (newtab-bookmarks.js): one line across the very top, staying there
@@ -396,6 +400,7 @@
       </div>
     </div>
     <div id="webActions" hidden></div>
+    <div id="matrixHint" role="status" hidden></div>
 
     <section id="localSection">
       <div id="local"></div>

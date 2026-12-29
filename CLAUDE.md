@@ -70,7 +70,7 @@ versions — the scripts pass explicit globs.)
 | `archive-core.js` | Auto-archive idle tabs (on by default). → `docs/archive-core.md` |
 | `order-core.js` | Tab & group order (off by default). → `docs/order-core.md` |
 | `newtab-core.js` | Data side of the new tab page, served via background messages. → `docs/newtab-core.md` |
-| `newtab.html` + `newtab*.js` | The new tab page: `newtab.js` (list, search, keyboard), `newtab-settings.js` (all its settings: key, defaults, labels), `newtab-dom.js` (shared DOM helpers), `newtab-clock.js`, `newtab-search.js` (web-search helpers), `newtab-bookmarks.js` (optional bookmarks bar), `newtab-matrix.js` (optional rain), `newtab-options.js` (its card on the options page). → `docs/newtab-core.md` |
+| `newtab.html` + `newtab*.js` | The new tab page: `newtab.js` (list, search, keyboard), `newtab-settings.js` (all its settings: key, defaults, labels), `newtab-dom.js` (shared DOM helpers), `newtab-clock.js`, `newtab-search.js` (web-search helpers), `newtab-bookmarks.js` (optional bookmarks bar), `newtab-matrix.js` (optional rain: wiring; engine + effects in `matrix/*.mjs`, loaded on demand), `newtab-options.js` (its card on the options page). → `docs/newtab-core.md` |
 | `background.js` | Thin wiring: real `browser.*` listeners → engine `handle*()` functions; toolbar icon, alarms |
 | `popup.html/.js`, `options.html/.js`, `theme.css/.js` | Compact popup, full settings page, shared light/dark/black theme. → `docs/ui.md` |
 | `lazy.html/.js` | Lazy-restore placeholder page (loads the real URL on click) |
