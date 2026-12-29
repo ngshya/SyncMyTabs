@@ -26,9 +26,9 @@
 // CONTRACT with sync-core.js: this module reuses exactly
 // syncEngine.getActiveProfile() / .getOrCreateProfileFolder() /
 // .mergeFolderInto() / .isSyncEnabled() / .realUrlOfTab() /
-// .isHttpUrl() and nothing else — a session editing only this file's
+// .isHttpUrl() / .isInSplitView() and nothing else — a session editing only this file's
 // own activity-tracking/archive logic does not need to read
-// sync-core.js in full, only those six signatures.
+// sync-core.js in full, only those seven signatures.
 //
 // See docs/archive-core.md for the full invariants (the day/hour/minute
 // threshold fields, bookmark tree shape, activity-tracking persistence,
@@ -282,6 +282,7 @@ function createArchiveEngine(env, syncEngine) {
       (t) =>
         !t.pinned &&
         !isGrouped(t) &&
+        !syncEngine.isInSplitView(t) &&
         (!t.status || t.status === "complete") &&
         syncEngine.isHttpUrl(syncEngine.realUrlOfTab(t))
     );

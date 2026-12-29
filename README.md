@@ -109,6 +109,7 @@ Everything stays on your device; details in [`PERMISSIONS.md`](PERMISSIONS.md).
 - **Pinned and grouped tabs don't sync**, and the pinned state itself isn't carried over.
 - **Tab-group features are Chrome/Brave only**; untitled groups aren't supported; a tab dragged into a group gets leashing only after a reload.
 - **Tab order isn't real-time**: it acts periodically, once you've been idle.
+- **Tabs in the browser's split view are left alone**: never closed as duplicates, archived or reordered (a window with a split isn't reordered at all). On a new tab page inside a split, the cursor stays where the browser puts it.
 - **Archived tabs are bookmarks**: restore older ones from your bookmark manager; there's no separate archive browser.
 - **No migration from versions before 4.0**: an old tree is left in place, unused — safe to delete.
 - **The new tab page can't be turned off from SyncMyTabs.** ⚠️ On Chrome, choose **"Keep it"** on the prompt shown after installing: **"Change it back" disables the whole extension**, tab sync included.

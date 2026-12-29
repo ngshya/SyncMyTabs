@@ -103,6 +103,10 @@ limitations).
   duplicates a pinned/grouped tab). See the comment above `snapshotOwnTabs`
   in `sync-core.js` and `test/grouped-tabs-excluded.test.js`. Don't
   reintroduce pin or tab-group syncing without discussion.
+- **A tab in the browser's split view is hands-off** for everything the
+  extension does on its own (duplicate cleanup, archive, group reconcile,
+  tab order, new tab page housekeeping); a close synced from another
+  device still applies. See the comment above `isInSplitView`.
 - **Self-healing.** `mergeFolderInto` merges same-named duplicate root/
   profile folders (sync-tool races); `readProfileEntries` does the
   URL-folder-level equivalent, keyed by `_url` instead of title. See their

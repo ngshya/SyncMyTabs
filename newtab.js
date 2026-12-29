@@ -178,14 +178,27 @@
 
   // ---- actions ----
 
+  // This tab as it is NOW (selfTab is from page load): it can enter or leave
+  // the browser's split view, or be shown, at any time.
+  async function selfNow() {
+    try {
+      const t = await browser.tabs.get(selfTab.id);
+      return { active: t.active, split: typeof t.splitViewId === "number" && t.splitViewId !== -1 };
+    } catch (e) {
+      return { active: false, split: false };
+    }
+  }
+
   async function switchTo(tabId, windowId) {
+    // Closing this page would dissolve the split it's in.
+    const stay = selfTab && (await selfNow()).split;
     try {
       await browser.windows.update(windowId, { focused: true });
       await browser.tabs.update(tabId, { active: true });
     } catch (e) {
       return; // closed in the meantime — the next refresh drops it from the list
     }
-    if (selfTab && selfTab.id !== tabId) {
+    if (selfTab && selfTab.id !== tabId && !stay) {
       try {
         await browser.tabs.remove(selfTab.id);
       } catch (e) {}
@@ -710,7 +723,15 @@
       selfTab = await browser.tabs.getCurrent();
     } catch (e) {}
     await loadSections();
-    if (sections.focusSearch && selfTab && !/[?&]focus\b/.test(location.search)) {
+    // Replacing this tab, or closing others, is only for a new tab page the
+    // user just opened in the plain way: in front, not in a split. One in a
+    // split would dissolve it; one in the BACKGROUND was opened by another
+    // extension that is about to do something with this very tab — e.g. a
+    // split view manager creates it hidden, then pairs it, and would find it
+    // gone. One tabs.get answers both, so there's no gap between the checks.
+    const self = selfTab ? await selfNow() : null;
+    const plain = !!self && self.active && !self.split;
+    if (plain && sections.focusSearch && !/[?&]focus\b/.test(location.search)) {
       // A browser opens its new tab page with the cursor in the address
       // bar, and a page can't take it from there. Reloading this page in
       // the same tab (tabs.update) doesn't either: a navigation leaves
@@ -735,7 +756,7 @@
     // One new tab page per window (`singleNewTab`): this one, the newest,
     // stays; older ones in this window close (newtab-core.js's
     // closeOtherNewTabPages).
-    if (sections.singleNewTab && selfTab) {
+    if (plain && sections.singleNewTab) {
       browser.runtime.sendMessage({ type: "NEWTAB_SINGLE", tabId: selfTab.id }).catch(() => {});
     }
     searchEl.focus();

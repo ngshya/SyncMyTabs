@@ -64,6 +64,9 @@ most), all 1280×800 from [`store-assets/`](store-assets/):
 ## What's new (for the release / an announcement)
 
 ```
+4.19.1
+• Fixed: SyncMyTabs no longer breaks up the browser's split view — a new tab page opened in one side stays there (also when another extension opens it), and tabs shown side by side are never closed, moved or archived automatically.
+
 4.19.0
 • New tab page: the optional Matrix rain is now interactive — it bends around the mouse, a click sends a shockwave, holding the button stops time. Six colours, a 3D view, hidden messages, and more in the settings. Always behind your tabs, never over them.
 

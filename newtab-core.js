@@ -37,7 +37,7 @@
 //
 // CONTRACT with sync-core.js: this module reuses exactly
 // syncEngine.realUrlOfTab() / .isSyncEnabled() / .getActiveProfile() /
-// .getOrCreateProfileFolder() and nothing else.
+// .getOrCreateProfileFolder() / .isInSplitView() and nothing else.
 //
 // See docs/newtab-core.md for the full invariants (why archived tabs are
 // skipped while sync is paused, favicon handling, …) — this file's own
@@ -374,7 +374,8 @@ function createNewtabEngine(env, syncEngine) {
   // a new tab page opens, every OTHER new tab page in the same window is
   // closed — the newest wins, since it's the one just asked for (Ctrl+T),
   // where the browser just put it. Pinned ones are left alone (pinning one
-  // is a deliberate choice), and other windows aren't touched. Asked for
+  // is a deliberate choice), so is one inside a split view, and other
+  // windows aren't touched. Asked for
   // by the page itself once it has settled — after its search-focus
   // re-open, if any — so a page about to replace itself never closes its
   // own replacement. Returns the ids it closed.
@@ -385,6 +386,7 @@ function createNewtabEngine(env, syncEngine) {
     const closed = [];
     for (const t of tabs) {
       if (t.id === keepTabId || t.windowId !== keep.windowId || t.pinned || !isNewTabPage(t)) continue;
+      if (syncEngine.isInSplitView(t)) continue;
       try {
         await env.tabs.remove(t.id);
         closed.push(t.id);
