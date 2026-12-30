@@ -155,7 +155,7 @@ Files: `newtab` (strip order, folding, numbers, columns, archived tabs,
 close, settings, switching), `bookmarks` (the optional bar), `search`
 (web search), `features` (search-box focus, clock, Matrix rain, options
 card), `ui` (popup/options prefs, background messages, black theme),
-`split` (the browser's split view).
+`split` (the browser's split view), `leash` (links in a tab group).
 Add to the matching file, or a new `*.browser.js`, rather than writing a
 throwaway script.
 

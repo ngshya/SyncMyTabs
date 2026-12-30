@@ -24,10 +24,10 @@
 //
 // CONTRACT with sync-core.js: this module reuses exactly
 // syncEngine.getActiveProfile() / .getOrCreateProfileFolder() /
-// .mergeFolderInto() / .isSyncEnabled() / .isInSplitView() and nothing
-// else — a session
+// .mergeFolderInto() / .isSyncEnabled() / .isInSplitView() /
+// .isHttpUrl() and nothing else — a session
 // editing only this file's own bookmark-tree/reconcile/leashing logic
-// does not need to read sync-core.js in full, only those five
+// does not need to read sync-core.js in full, only those six
 // signatures.
 //
 // See docs/groups-core.md for the full invariants (bookmark tree shape,
@@ -478,6 +478,9 @@ function createGroupsEngine(env, syncEngine) {
   // in that case (see its own comment for why: routing it through this
   // function's env.tabs.update() would break client-side-routed pages).
   async function handleLinkClick(href, tab, modifiers = {}) {
+    // `href` comes from a page: never open for it what the browser wouldn't
+    // (link-leash-content.js already leaves such links alone).
+    if (!syncEngine.isHttpUrl(href)) return;
     if (!(await isLeashEnabled()) || !env.tabGroups || !isGrouped(tab)) {
       return fallbackOpen(href, tab, modifiers);
     }

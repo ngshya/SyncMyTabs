@@ -65,10 +65,11 @@ async function launch() {
   const manifest = JSON.parse(fs.readFileSync(path.join(extDir, "manifest.json"), "utf8"));
   writePrefs(profile, manifest.browser_specific_settings.gecko.id);
 
-  // The "web": each address is a page titled "Site <path>".
+  // The "web": each of these is a page titled "Site <path>".
+  const sites = ["/alpha", "/beta"];
   const server = http.createServer((req, res) => {
     res.setHeader("content-type", "text/html");
-    res.end(`<title>Site ${req.url}</title>`);
+    res.end(`<title>Site ${sites.find((s) => s === req.url) || "(unknown)"}</title>`);
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
 
@@ -125,6 +126,17 @@ async function launch() {
       return r.result.value === undefined ? undefined : JSON.parse(r.result.value);
     };
 
+    // Calls a function (as text) with string arguments.
+    const call = async (context, fn, ...args) => {
+      const r = await send("script.callFunction", {
+        functionDeclaration: fn,
+        arguments: args.map((value) => ({ type: "string", value })),
+        target: { context },
+        awaitPromise: true,
+      });
+      if (r.type === "exception") throw new Error(r.exceptionDetails.text);
+    };
+
     await send("session.new", { capabilities: {} });
     await send("session.subscribe", { events: ["log.entryAdded"] });
     await send("webExtension.install", { extensionData: { type: "path", path: extDir } });
@@ -133,7 +145,7 @@ async function launch() {
 
     const open = async (url) => {
       const known = new Set((await tabs()).map((c) => c.context));
-      await evaluate(chromeWindow, `void (gBrowser.selectedTab = gBrowser.addTrustedTab(${JSON.stringify(url)}))`);
+      await call(chromeWindow, `(url) => { gBrowser.selectedTab = gBrowser.addTrustedTab(url); }`, url);
       for (let i = 0; i < 100; i++) {
         await sleep(100);
         const tab = (await tabs()).find((c) => !known.has(c.context) && c.url.startsWith(url));
@@ -169,9 +181,10 @@ async function launch() {
       pointer: (context, actions) => send("input.performActions", { context, actions: [{ type: "pointer", id: "mouse", actions }] }),
       // Types into the search box and presses a real Enter.
       async search(context, text) {
-        await evaluate(
+        await call(
           context,
-          `(() => { const s = document.getElementById("search"); s.focus(); s.value = ${JSON.stringify(text)}; s.dispatchEvent(new Event("input", { bubbles: true })); })()`
+          `(text) => { const s = document.getElementById("search"); s.focus(); s.value = text; s.dispatchEvent(new Event("input", { bubbles: true })); }`,
+          text
         );
         const actions = ["keyDown", "keyUp"].map((type) => ({ type, value: "\uE007" }));
         await send("input.performActions", { context, actions: [{ type: "key", id: "keyboard", actions }] });
