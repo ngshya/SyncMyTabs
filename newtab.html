@@ -292,6 +292,9 @@
       pointer-events: none;
       opacity: 0.2;
     }
+    /* On pure black the same opacity looks washed out. Much more than this
+       and the brightest glyphs compete with the grey addresses. */
+    :root[data-theme="black"] #matrix { opacity: 0.4; }
     /* A "/" command for the rain is being typed: its hint takes the place
        of the web-search row and the "no matching tabs" note. */
     #matrixHint { max-width: 600px; margin: 2px auto 0; padding: 6px 10px; color: var(--muted); font-size: 13px; }

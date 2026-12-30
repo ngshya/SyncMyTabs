@@ -47,7 +47,7 @@ Note: SyncMyTabs replaces your new tab page. When Chrome asks, choose "Keep it" 
 PRIVACY BY DESIGN
 No server. No account. No analytics. No ads. Everything stays on your device — the only thing that leaves it is your own bookmark sync, and a web search you start from the new tab page, sent only to the service you picked.
 
-Free and open source.
+Free for noncommercial use, with public source code. Anyone who distributes a modified version must share its source code too.
 ```
 
 ## Screenshots
@@ -64,6 +64,10 @@ most), all 1280×800 from [`store-assets/`](store-assets/):
 ## What's new (for the release / an announcement)
 
 ```
+4.19.4
+• New tab page: the optional Matrix rain is brighter on the black theme.
+• New license: still free for noncommercial use; whoever distributes a modified version must now share its source code.
+
 4.19.3
 • Security: in a tab group, a link on a page can no longer get the extension to open anything but a web address.
 

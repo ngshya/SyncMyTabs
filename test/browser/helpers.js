@@ -166,7 +166,11 @@ async function launch(options = {}) {
     },
     async openNewtab({ waitFor = ".item" } = {}) {
       const p = watch(await ctx.newPage(), "newtab: ");
-      await p.goto("chrome://newtab/");
+      // With focusSearch on, the page replaces itself with a new tab, at
+      // times before this load is over: fine when nothing is waited for.
+      await p.goto("chrome://newtab/").catch((e) => {
+        if (waitFor || !p.isClosed()) throw e;
+      });
       if (waitFor) await p.waitForSelector(waitFor);
       await sleep(300);
       return p;
