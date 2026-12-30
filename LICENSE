@@ -1,8 +1,12 @@
-# PolyForm Noncommercial License 1.0.0
-
-<https://polyformproject.org/licenses/noncommercial/1.0.0>
+# SyncMyTabs Noncommercial Source-Sharing License 1.0
 
 Required Notice: Copyright (c) 2026 Shuyi
+
+These terms are based on the PolyForm Noncommercial License
+1.0.0, with changes: chiefly, whoever distributes the software
+or a work based on it must share the source code under these
+same terms.  This is not a PolyForm license, and the PolyForm
+Project has neither reviewed nor approved it.
 
 ## Acceptance
 
@@ -19,7 +23,9 @@ in it for any permitted purpose.  However, you may
 only distribute the software according to [Distribution
 License](#distribution-license) and make changes or new works
 based on the software according to [Changes and New Works
-License](#changes-and-new-works-license).
+License](#changes-and-new-works-license).  In both cases you
+must also comply with [Source Code](#source-code) and [Same
+Terms](#same-terms).
 
 ## Distribution License
 
@@ -29,13 +35,51 @@ to distribute covers distributing the software with
 changes and new works permitted by [Changes and New Works
 License](#changes-and-new-works-license).
 
+## Source Code
+
+If you distribute the software or a new work, in any form and
+by any means, including an extension store, you must make
+its complete source code available, at no charge, to everyone
+who can get a copy from you.
+
+The **source code** is the form of the work preferred for
+making changes to it, with every file and script needed to
+build and run the version you distribute.  Minified, bundled,
+obfuscated, or compiled code is not source code, unless that is
+the only form in which you received it.
+
+You may include the source code with each copy, or give with
+each copy, or on the page people get it from, a link to a
+public place where anyone can download it without an account
+or other conditions.  It must be available from the time you
+first distribute that version until at least one year after
+you stop.
+
+You do not have to share the source code of changes and new
+works that you do not distribute.
+
+## Same Terms
+
+If you distribute a new work, you must license everything you
+added or changed under these terms, to everyone who gets a
+copy, so that the whole work is available under them.  The
+licensor keeps licensing the software itself directly to each
+of them.  You may not add terms or technical measures that
+restrict what these terms allow.  You must state prominently
+that you changed the software, and when.
+
+This does not extend to separate, independent works that are
+merely distributed alongside the software, or to third-party
+components, such as libraries, that come with their own
+licenses.  Those licenses keep applying to those components.
+
 ## Notices
 
 You must ensure that anyone who gets a copy of any part of
-the software from you also gets a copy of these terms or the
-URL for them above, as well as copies of any plain-text lines
-beginning with `Required Notice:` that the licensor provided
-with the software.  For example, if the licensor provided a
+the software from you also gets a copy of these terms, as
+well as copies of any plain-text lines beginning with
+`Required Notice:` that the licensor provided with the
+software.  For example, if the licensor provided a
 Required Notice reading:
 
 > Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
@@ -131,6 +175,13 @@ contract, or otherwise.  Control can be direct or indirect.
 
 **Your licenses** are all the licenses granted to you for the
 software under these terms.
+
+A **new work** is any work based on the software, including the
+software with changes, and any work that contains or adapts
+part of it.
+
+To **distribute** means to give or make available copies to
+anyone else, whether or not for free.
 
 **Use** means anything you do with the software requiring one
 of your licenses.

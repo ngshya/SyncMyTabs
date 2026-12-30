@@ -1,5 +1,5 @@
-// The rain's drawing engine, ported from ngshya/MatrixRainNewTab (MIT, see
-// LICENSE here) with these differences:
+// The rain's drawing engine, ported from ngshya/MatrixRainNewTab (same
+// author) with these differences:
 //   - the canvas is TRANSPARENT (cleared, never painted black): it sits
 //     behind the new tab page at low opacity, over whatever dark background
 //     the theme has. "Dim" therefore erases rather than paints black.

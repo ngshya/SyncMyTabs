@@ -155,7 +155,7 @@ group, and the tabs auto-archived over the last few days.
 - **Optional Matrix rain** (`matrixRain`, off by default). Two parts:
   `newtab-matrix.js` is the wiring (when to run, mouse, keys, commands);
   `matrix/` holds the engine and every effect — ES modules ported from
-  [MatrixRainNewTab](https://github.com/ngshya/MatrixRainNewTab) (MIT),
+  [MatrixRainNewTab](https://github.com/ngshya/MatrixRainNewTab) (same author),
   `import()`ed only once the rain is turned on. Effects: bends around the
   pointer, click = shockwave, hold = bullet time (bullets cut the picture
   into shards), 3D flight, six colours, hidden messages/film quotes/own
