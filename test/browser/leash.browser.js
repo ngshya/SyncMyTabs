@@ -50,9 +50,15 @@ describe("link leashing", { skip: SKIP }, () => {
       assert.deepEqual(opened.filter((u) => u && !u.startsWith("about:blank")), [], href);
     }
     // For an extension's page it opens a tab that keeps the address but
-    // shows its "blocked" page.
+    // shows its "blocked" page. (The extension opens its options by itself
+    // on install: start from none.)
+    const loaded = async () => {
+      const found = [];
+      for (const x of b.ctx.pages()) if (await x.locator("#syncNow").count()) found.push(x);
+      return found;
+    };
+    for (const x of await loaded()) await x.close();
     await click(b.url("options.html"));
-    const page = b.ctx.pages().find((x) => x.url().endsWith("options.html") || x.url().startsWith("chrome-error:"));
-    assert.equal(page ? await page.locator("#syncNow").count() : 0, 0, "the options page didn't load");
+    assert.equal((await loaded()).length, 0, "the options page loaded");
   });
 });
