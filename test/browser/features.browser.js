@@ -188,11 +188,15 @@ describe("new tab page extras", { skip: SKIP }, () => {
     await sleep(500);
     c = await colour();
     assert.ok(c.g > 0.5 * c.r, "gold after the Konami code");
-    const style = await p.evaluate(() => {
-      const s = getComputedStyle(document.getElementById("matrix"));
-      return [s.zIndex, s.opacity, s.pointerEvents];
-    });
-    assert.deepEqual(style, ["-1", "0.2", "none"]);
+    const style = () =>
+      p.evaluate(() => {
+        const s = getComputedStyle(document.getElementById("matrix"));
+        return [s.zIndex, s.opacity, s.pointerEvents];
+      });
+    assert.deepEqual(await style(), ["-1", "0.4", "none"], "black theme");
+    await b.setStorage({ themePreference: "dark" });
+    await p.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    assert.deepEqual(await style(), ["-1", "0.2", "none"], "dark theme: fainter");
     assert.match(await p.textContent("#time"), /\d:\d\d/, "the page's own clock is untouched");
     await b.setSettings({ matrixRain: false, matrix3d: false, matrixColour: "green" });
     await p.close();

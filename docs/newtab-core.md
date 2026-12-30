@@ -161,7 +161,7 @@ group, and the tabs auto-archived over the last few days.
   into shards), 3D flight, six colours, hidden messages/film quotes/own
   phrases, agent and black-cat glitches, night/day density, blue pill
   (calm), Konami code. **Always background only:** canvas at z-index -1,
-  20% opacity, no pointer events (presses are read from the page, on empty
+  20% opacity (40% on the black theme), no pointer events (presses are read from the page, on empty
   spots only — `BUSY`). It runs only while the page background is actually
   dark (read from the computed colour), never with
   `prefers-reduced-motion`. Differences from the original (header of
