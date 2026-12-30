@@ -72,11 +72,10 @@
 
   function shouldIgnore(anchor) {
     if (!anchor) return true;
-    const href = anchor.getAttribute("href");
-    if (!href) return true;
-    if (href.startsWith("javascript:") || href.startsWith("mailto:") || href.startsWith("tel:")) {
-      return true;
-    }
+    // Only web links are ours. Anything else stays with the browser, which
+    // refuses to let a page open some of them (chrome:, file:, …) — a
+    // refusal that doesn't apply to tabs an extension opens.
+    if (anchor.protocol !== "https:" && anchor.protocol !== "http:") return true;
     if (anchor.hasAttribute("download")) return true;
     return false;
   }

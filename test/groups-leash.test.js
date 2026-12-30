@@ -48,6 +48,16 @@ test("a link NOT matching the tab's pattern always opens a fresh UNGROUPED tab",
   assert.equal(created.groupId, -1, "the new tab must be ungrouped");
 });
 
+test("anything but a web address is refused, whatever the group or modifiers", async () => {
+  const a = new SimWorld().addDevice({ deviceName: "A" });
+  const ga = groupsEngineFor(a);
+  const tab = await a.openGroupedTab("https://example.com/a", "A", "Work");
+  for (const href of ["chrome://settings/", "file:///etc/passwd", "javascript:alert(1)", "data:text/html,x", "", undefined]) {
+    for (const modifiers of [{}, { newTab: true }]) await ga.handleLinkClick(href, tab, modifiers);
+  }
+  assert.deepEqual((await a.tabsApi.query()).map((t) => t.url), ["https://example.com/a"]);
+});
+
 test("ctrl/cmd-click on a matching link opens alongside, in the SAME group", async () => {
   const world = new SimWorld();
   const a = world.addDevice({ deviceName: "A" });
