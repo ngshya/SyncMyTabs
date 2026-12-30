@@ -51,6 +51,8 @@ describe("Firefox", { skip: SKIP }, () => {
   });
 
   test("Matrix rain: drawn, commands, bullet time, 3D", async () => {
+    await b.show(page);
+    assert.equal(await b.evaluate(page, "document.hidden"), false);
     // Sum of the picture's red and green, or null while it's hidden.
     const colour = `(() => {
       const c = document.getElementById("matrix");

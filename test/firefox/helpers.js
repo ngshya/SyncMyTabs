@@ -158,6 +158,12 @@ async function launch() {
       until,
       evaluate,
       close,
+      // Brings an extension page's tab to the front: in a background one Firefox slows
+      // requestAnimationFrame down further and further, to many seconds.
+      async show(context) {
+        await evaluate(context, `browser.tabs.getCurrent().then((t) => browser.tabs.update(t.id, { active: true })).then(() => null)`);
+        await until(context, `!document.hidden`);
+      },
       openPage: (file) => open(`moz-extension://${UUID}/${file}`),
       openSite: (p) => open(`http://127.0.0.1:${server.address().port}${p}`),
       pointer: (context, actions) => send("input.performActions", { context, actions: [{ type: "pointer", id: "mouse", actions }] }),
