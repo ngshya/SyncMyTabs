@@ -54,11 +54,11 @@ describe("popup and options page", { skip: SKIP }, () => {
       await p.waitForURL(new URL(url).href);
       await p.close();
     }
-    for (const url of ["javascript:document.title='ran'", "data:text/html,x", " https://a.example/", "chrome://version/", "https://", ""]) {
+    for (const url of ["javascript:document.title=1", "data:text/html,x", " https://a.example/", "chrome://version/", "https://", ""]) {
       const p = await b.openPage(lazy(url));
       await p.click("body");
       await sleep(200);
-      assert.equal(p.url(), new URL(b.url(lazy(url))).href, url);
+      assert.equal(p.url(), b.url(lazy(url)), url);
       assert.equal(await p.title(), "Saved", url);
       await p.close();
     }
