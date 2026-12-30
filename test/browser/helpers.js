@@ -95,7 +95,8 @@ async function launch(options = {}) {
   const extDir = extensionDir();
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "syncmytabs-profile-"));
   const ctx = await playwright.chromium.launchPersistentContext(profile, {
-    channel: "chromium",
+    // Another Chromium-based browser, e.g. Brave: BROWSER_PATH=/path/to/brave
+    ...(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: "chromium" }),
     headless: true,
     viewport: options.viewport || { width: 1280, height: 860 },
     env: options.env ? { ...process.env, ...options.env } : undefined,

@@ -162,7 +162,8 @@ throwaway script.
 Notes: Playwright isn't a dependency of the repo — the helper finds it
 via `NODE_PATH`/a global install (in the cloud environment it's in
 `/opt/node-tools/node_modules`) and skips every browser test without it.
-On CI (`CI` set) a missing Playwright is a failure, not a skip.
+`BROWSER_PATH=/path/to/brave npm run test:browser` runs the same tests in
+another Chromium-based browser. On CI (`CI` set) a missing Playwright is a failure, not a skip.
 A tab the extension itself creates with `chrome.tabs.create` can slip
 past request interception for its first load — open test sites with
 `openSite`. The search-box focus redirect (`focusSearch`) is off by
