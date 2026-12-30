@@ -54,6 +54,7 @@ const FILES = [
   "newtab-matrix.js",
   "matrix",
   "icons",
+  "LICENSE",
 ];
 
 function manifestFor(browser) {

@@ -126,4 +126,9 @@ No server, no account: SyncMyTabs collects, transmits, sells and shares **nothin
 
 ## License
 
-**PolyForm Noncommercial License 1.0.0** — see [LICENSE](LICENSE). Free for any noncommercial purpose (personal, research, education, nonprofits, government…); **commercial use is not permitted** — contact the author for a commercial license.
+**SyncMyTabs Noncommercial Source-Sharing License 1.0** — see [LICENSE](LICENSE). In short (the license itself is what counts):
+
+- Free for any noncommercial purpose (personal, research, education, nonprofits, government…). **Commercial use is not permitted** — contact the author for a commercial license.
+- You can change it. If you distribute it, changed or not, you must **make the complete source code available** for free, under the same license, and state that you changed it. Private changes can stay private.
+
+It's a custom license based on PolyForm Noncommercial 1.0.0. Versions up to 4.19.3 were released under PolyForm Noncommercial 1.0.0 itself (and, from 4.19.0, their `matrix/` folder under MIT). `browser-polyfill.min.js` is Mozilla's [webextension-polyfill](https://github.com/mozilla/webextension-polyfill), under its own license (MPL 2.0).
