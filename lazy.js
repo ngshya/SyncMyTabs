@@ -22,10 +22,15 @@
   const title = params.get("t") || real;
 
   // Only ever navigate to real web pages; ignore anything else so a
-  // crafted placeholder URL can't turn into javascript:/data: etc.
-  function isHttp(u) {
-    return /^https?:\/\//i.test(u);
+  // crafted placeholder URL can't turn into javascript:/data: etc. The
+  // address is rebuilt on a scheme written here, not taken from the query;
+  // null if it isn't http(s).
+  function webAddress(u) {
+    const m = /^(https?):\/\/(.+)$/i.exec(u);
+    if (!m) return null;
+    return m[1].toLowerCase() === "http" ? "http://" + m[2] : "https://" + m[2];
   }
+  const target = webAddress(real);
 
   if (title) document.title = title;
   const titleEl = document.getElementById("title");
@@ -35,14 +40,13 @@
 
   let navigated = false;
   function go() {
-    if (navigated) return;
-    if (!isHttp(real)) return;
+    if (navigated || !target) return;
     navigated = true;
     // replace() so the placeholder doesn't linger in session history
-    location.replace(real);
+    location.replace(target);
   }
 
-  if (!isHttp(real)) {
+  if (!target) {
     const hint = document.getElementById("hint");
     if (hint) hint.style.display = "none";
     return;

@@ -45,6 +45,25 @@ describe("popup and options page", { skip: SKIP }, () => {
     await p.close();
   });
 
+  test("lazy page: a click opens the saved web address, exactly; anything else goes nowhere", async () => {
+    const lazy = (u) => `lazy.html?u=${encodeURIComponent(u)}&t=Saved`;
+    for (const url of ["https://a.example/p?q=1&r=%20x#h", "http://b.example/", "HTTPS://c.example/"]) {
+      const p = await b.openPage(lazy(url));
+      assert.equal(await p.title(), "Saved");
+      await p.click("body");
+      await p.waitForURL(new URL(url).href);
+      await p.close();
+    }
+    for (const url of ["javascript:document.title=1", "data:text/html,x", " https://a.example/", "chrome://version/", "https://", ""]) {
+      const p = await b.openPage(lazy(url));
+      await p.click("body");
+      await sleep(200);
+      assert.equal(p.url(), b.url(lazy(url)), url);
+      assert.equal(await p.title(), "Saved", url);
+      await p.close();
+    }
+  });
+
   test("the Black theme, picked on the options page, makes both pages black", async () => {
     const opt = await b.openPage("options.html");
     await opt.selectOption("#themePreference", "black");

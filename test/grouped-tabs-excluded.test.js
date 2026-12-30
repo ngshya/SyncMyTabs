@@ -45,7 +45,7 @@ test("dragging an already-synced tab into a group stops tracking it (closes the 
   await a.openTab("https://dummy.example/");
 
   assert.ok(
-    a.openUrls().includes("https://example.com/"),
+    a.openUrls().some((u) => u === "https://example.com/"),
     "the grouped tab itself must stay open locally — grouping never closes a tab, only stops tracking it"
   );
 
@@ -56,7 +56,7 @@ test("dragging an already-synced tab into a group stops tracking it (closes the 
   // whole folder is gone. All of this resolves within the same
   // reconcile cascade the tab-group drag's next live event triggered.
   assert.equal(
-    b.openUrls().includes("https://example.com/"),
+    b.openUrls().some((u) => u === "https://example.com/"),
     false,
     "B follows A's (tracking-loss-driven) close"
   );
@@ -91,7 +91,7 @@ test("a remote close never reaches into a local tab group", async () => {
   await b.closeTab("https://example.com/");
 
   assert.ok(
-    a.openUrls().includes("https://example.com/"),
+    a.openUrls().some((u) => u === "https://example.com/"),
     "the grouped tab must survive a remote close of the same URL"
   );
 });
