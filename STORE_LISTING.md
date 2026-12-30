@@ -47,7 +47,7 @@ Note: SyncMyTabs replaces your new tab page. When Chrome asks, choose "Keep it" 
 PRIVACY BY DESIGN
 No server. No account. No analytics. No ads. Everything stays on your device — the only thing that leaves it is your own bookmark sync, and a web search you start from the new tab page, sent only to the service you picked.
 
-Free and open source.
+Free for noncommercial use, with public source code. Anyone who distributes a modified version must share its source code too.
 ```
 
 ## Screenshots
