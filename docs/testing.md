@@ -154,13 +154,16 @@ synced tree), `bookmarksBarId()`, and collects page errors in `b.errors`.
 Files: `newtab` (strip order, folding, numbers, columns, archived tabs,
 close, settings, switching), `bookmarks` (the optional bar), `search`
 (web search), `features` (search-box focus, clock, Matrix rain, options
-card), `ui` (popup/options prefs, background messages, black theme).
+card), `ui` (popup/options prefs, background messages, black theme),
+`split` (the browser's split view).
 Add to the matching file, or a new `*.browser.js`, rather than writing a
 throwaway script.
 
 Notes: Playwright isn't a dependency of the repo — the helper finds it
 via `NODE_PATH`/a global install (in the cloud environment it's in
 `/opt/node-tools/node_modules`) and skips every browser test without it.
+`BROWSER_PATH=/path/to/brave npm run test:browser` runs the same tests in
+another Chromium-based browser. On CI (`CI` set) a missing Playwright is a failure, not a skip.
 A tab the extension itself creates with `chrome.tabs.create` can slip
 past request interception for its first load — open test sites with
 `openSite`. The search-box focus redirect (`focusSearch`) is off by
@@ -168,6 +171,20 @@ default in tests (it replaces the page with a new tab right after opening);
 `features.browser.js` turns it on to test it. Headless Chromium has no
 address bar, so "the cursor left the address bar" can only be verified by
 hand.
+
+**On every pull request** `.github/workflows/test.yml` runs everything, as
+the checks "Node tests", "Browser tests" (pinned Chromium), "Brave tests"
+(same tests, current Brave) and "Firefox tests" — names the `main` ruleset
+can require.
+
+## Firefox tests (`test/firefox/`, `npm run test:firefox`)
+
+The built Firefox package in a real headless Firefox, over WebDriver BiDi
+(no Playwright: it can't load extensions there). They cover what could
+differ in Firefox, not every feature again. `FIREFOX_PATH` if it isn't in
+the PATH; skipped without Firefox, a failure on CI.
+
+## Screenshots
 
 `npm run screenshots -- <dir>` takes screenshots of the new tab page
 (light/dark/black, search, narrow), the popup and the options card with

@@ -44,8 +44,8 @@ ordering, and a custom new tab page.
 - The manifest carries both backgrounds (`service_worker` for Chrome,
   `scripts` for Firefox) + `browser_specific_settings.gecko`; keep both
   loadable. `scripts/build.js` tailors one manifest per store.
-- No automated Firefox test: verify by hand in `about:debugging` when a
-  change could differ there.
+- `npm run test:firefox` covers the essentials in a real Firefox: add a
+  test there when a change could differ in it.
 
 ## Commands
 
@@ -53,6 +53,7 @@ ordering, and a custom new tab page.
 npm test                 # Node suite: sync/groups/archive/order/newtab logic + static checks
 npm run check            # node --check on every top-level .js
 npm run test:browser     # real headless Chromium + the BUILT extension (Playwright) — UI, pages
+npm run test:firefox     # real headless Firefox + the BUILT extension (FIREFOX_PATH if not in PATH)
 npm run build            # build/chrome + build/firefox, exactly what ships
 npm run screenshots -- <dir>   # new tab page / popup / options screenshots for a visual check
 ```
@@ -78,6 +79,7 @@ versions — the scripts pass explicit globs.)
 | `scripts/build.js` | **The list of files that ship** + per-store manifests. → `docs/release.md` |
 | `scripts/screenshots.js` | `npm run screenshots` |
 | `test/*.test.js` | Node suite; `test/sim-env.js` simulates several devices sharing one bookmark tree. → `docs/testing.md` |
+| `test/firefox/` | Firefox tests (WebDriver BiDi). → `docs/testing.md` |
 | `test/browser/` | Browser tests + `helpers.js` (build, launch, fake web). → `docs/testing.md` |
 
 ## Docs map
