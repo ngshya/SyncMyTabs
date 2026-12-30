@@ -172,9 +172,19 @@ default in tests (it replaces the page with a new tab right after opening);
 address bar, so "the cursor left the address bar" can only be verified by
 hand.
 
-**On every pull request** `.github/workflows/test.yml` runs both suites, as
-the checks "Node tests" and "Browser tests" (names the `main` ruleset can
-require).
+**On every pull request** `.github/workflows/test.yml` runs everything, as
+the checks "Node tests", "Browser tests" (pinned Chromium), "Brave tests"
+(same tests, current Brave) and "Firefox tests" — names the `main` ruleset
+can require.
+
+## Firefox tests (`test/firefox/`, `npm run test:firefox`)
+
+The built Firefox package in a real headless Firefox, over WebDriver BiDi
+(no Playwright: it can't load extensions there). They cover what could
+differ in Firefox, not every feature again. `FIREFOX_PATH` if it isn't in
+the PATH; skipped without Firefox, a failure on CI.
+
+## Screenshots
 
 `npm run screenshots -- <dir>` takes screenshots of the new tab page
 (light/dark/black, search, narrow), the popup and the options card with
