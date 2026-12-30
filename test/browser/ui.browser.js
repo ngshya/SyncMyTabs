@@ -58,7 +58,7 @@ describe("popup and options page", { skip: SKIP }, () => {
       const p = await b.openPage(lazy(url));
       await p.click("body");
       await sleep(200);
-      assert.equal(p.url(), b.url(lazy(url)), url);
+      assert.equal(p.url(), new URL(b.url(lazy(url))).href, url);
       assert.equal(await p.title(), "Saved", url);
       await p.close();
     }
