@@ -64,6 +64,10 @@ most), all 1280×800 from [`store-assets/`](store-assets/):
 ## What's new (for the release / an announcement)
 
 ```
+4.19.4
+• New tab page: the optional Matrix rain is brighter on the black theme.
+• New license: still free for noncommercial use; whoever distributes a modified version must now share its source code.
+
 4.19.3
 • Security: in a tab group, a link on a page can no longer get the extension to open anything but a web address.
 
